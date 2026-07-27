@@ -49,6 +49,7 @@ script falls back to a plain substring match and flags it as
 ## Requirements
 
 - Python 3.8+
+- uv
 - [`pdfplumber`](https://github.com/jsvine/pdfplumber)
 
 ## Installation
@@ -56,7 +57,7 @@ script falls back to a plain substring match and flags it as
 ```bash
 git clone <this-repo>
 cd <this-repo>
-pip install pdfplumber --break-system-packages   # or use a virtualenv
+uv sync # or use a virtualenv
 ```
 
 ## Usage
@@ -66,7 +67,7 @@ pip install pdfplumber --break-system-packages   # or use a virtualenv
 Run with no arguments and answer the prompts:
 
 ```bash
-python3 timetable_to_ics.py
+uv run timetable_to_ics.py
 ```
 
 You'll be asked for:
@@ -79,7 +80,7 @@ You'll be asked for:
 ### Non-interactive / scriptable
 
 ```bash
-python3 timetable_to_ics.py \
+uv run timetable_to_ics.py \
   --pdf lecture_timetable.pdf \
   --start 2026-07-30 \
   --end 2026-11-30 \
