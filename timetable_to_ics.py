@@ -126,14 +126,6 @@ def find_matches(schedule, query):
     "clean" match exists anywhere (e.g. the PDF is missing a comma due
     to a typo), we fall back to a plain substring match and flag it.
     """
-    # Note: only the START of the match is checked against a comma/start-of-
-    # cell boundary. The PDF is inconsistent about trailing commas (some
-    # rows drop them due to line-wrap typos), so requiring a clean boundary
-    # at the END of the match too produces false negatives. Checking just
-    # the start is enough to reject the common false-positive case where
-    # the query is embedded mid-phrase inside an unrelated, longer course
-    # name (e.g. "Probability and Statistics" inside "...Computer Science
-    # 1-Probability and Statistics (H1)" is preceded by "1-", not a comma).
     q = _loose(query)
     strict, loose = [], []
     for entry in schedule:
@@ -177,10 +169,7 @@ def detect_time_override(entry, query):
     end_h = end_h if end_h == 12 else end_h + 12
     return (start_h, 0), (end_h, 0)
 
-
-# ---------------------------------------------------------------------------
 # ICS BUILDING
-# ---------------------------------------------------------------------------
 
 def first_occurrence(range_start, byday_codes):
     target = {v: k for k, v in DAY_TO_BYDAY.items()}  # unused, kept for clarity
@@ -236,9 +225,7 @@ def build_calendar(vevents):
     )
 
 
-# ---------------------------------------------------------------------------
 # COURSE RESOLUTION (match -> grouped VEVENT specs)
-# ---------------------------------------------------------------------------
 
 def resolve_course(schedule, course_name, default_start, default_end):
     """
